@@ -77,14 +77,13 @@ class Simulation:
                     continue
                 if object.collide_circle(object2):
                     if object.rect.left < object2.rect.right and object.velocity.x < 0:
-                        #object.rect.left = object2.rect.right
-                        #object.pos.x = object.rect.centerx
-                        object.velocity.y *= -self.bounce
+                        object.velocity.x *= -self.bounce
                     elif object.rect.right > object2.rect.left and object.velocity.x > 0:
-                        #object.rect.right = object2.rect.left
-                        #object.pos.x = object.rect.centerx
+                        object.velocity.x *= -self.bounce
+                    elif object.rect.top < object2.rect.bottom and object.velocity.y < 0:
                         object.velocity.y *= -self.bounce
-
+                    elif object.rect.bottom > object2.rect.top and object.velocity.y > 0:
+                        object.velocity.y *= -self.bounce
     def draw(self):
         self.screen.fill((0,0,0))
         self.add.draw(self.screen)
@@ -97,6 +96,8 @@ class Simulation:
             if self.add.clicked(event.pos):
                 new_pos = (random.randint(100, self.width - 100), random.randint(100, 200))
                 new_vel = (random.uniform(-4, 4), random.uniform(-2, 0))
+                #new_vel = (0, 10)
+                #new_pos = (100, 500)
                 new_circle = Circle(10, (255, 255, 255), new_pos, new_vel)
                 self.objects.append(new_circle)
 
